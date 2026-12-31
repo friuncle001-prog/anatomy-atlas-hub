@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>医学影像 3D 解剖图谱 · 总门户</title>
+  <style>
+    :root {
+      --bg: #05070a;
+      --bg-card: rgba(13, 18, 26, 0.82);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(124, 240, 212, 0.45);
+      --mint: #7cf0d4;
+      --mint-soft: rgba(124, 240, 212, 0.14);
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: rgba(255, 255, 255, 0.94);
+      --text-2: rgba(255, 255, 255, 0.64);
+      --text-3: rgba(255, 255, 255, 0.40);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(800px 460px at 88% 0%, rgba(124, 240, 212, 0.10), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 18px calc(env(safe-area-inset-bottom, 0px) + 48px);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px var(--mint);
+    }
+    h1 {
+      font-size: clamp(24px, 4.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.6;
+      max-width: 620px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-3); }
+    .kpi-val { font-size: 20px; font-weight: 600; margin-top: 4px; color: var(--text); }
+    .kpi-val span { font-size: 11.5px; font-weight: 400; color: var(--text-2); margin-left: 4px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 14px;
+      gap: 10px;
+    }
+    .section-title { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+    .section-sub { font-size: 12px; color: var(--text-3); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .card.live:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge.live {
+      background: rgba(124, 240, 212, 0.14);
+      border: 1px solid rgba(124, 240, 212, 0.42);
+      color: var(--mint);
+    }
+    .badge.planned {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-3);
+    }
+    .card h2 { font-size: 18px; font-weight: 600; margin-top: 14px; }
+    .card .en { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .card .desc {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .meta-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11px;
+      color: var(--text-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #8df8dd 0%, #5ee0c4 100%);
+      color: #05201b;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-2);
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-eyebrow mono"><span class="dot-live"></span> OPEN ANATOMY 3D ATLAS HUB</div>
+        <h1>医学影像 3D 解剖图谱 · 总门户</h1>
+        <p class="subtitle">
+          基于公开脱敏医学影像数据集（MIT / BSD 开源许可）与《系统解剖学（十四五第 10 版）》《影像解剖学（第 3 版）》TA2 标准构建。各解剖部位独立仓库部署、手机与电脑端即点即开。
+        </p>
+      </div>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">已上线部位模块</div>
+        <div class="kpi-val mono" style="color:var(--mint)" id="kpiLive">2 <span>个独立站点</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">累计精准解剖标注</div>
+        <div class="kpi-val mono" id="kpiTotal">115 <span>项 TA2 三语</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">渲染架构</div>
+        <div class="kpi-val mono" style="font-size:15px;padding-top:4px;">WebGL2 MPR + 3D</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">数据合规状态</div>
+        <div class="kpi-val mono" style="font-size:15px;padding-top:4px;color:var(--blue)">100% 公开脱敏</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div class="section-title">已上线解剖部位（公网直开）</div>
+      <div class="section-sub mono">Independent GitHub Pages Modules</div>
+    </div>
+    <section class="grid" id="liveGrid"></section>
+
+    <div class="section-head">
+      <div class="section-title">规划扩展部位（按需逐步建库接入）</div>
+      <div class="section-sub mono">Modular Roadmap</div>
+    </div>
+    <section class="grid" id="plannedGrid"></section>
+
+    <footer>
+      <div>所有三维模型与断层体数据均提取自公开脱敏学术医学影像（AeroPath MIT / Rorden Clinical Toolbox MNI152 BSD），仅用于医学解剖教学与影像可视化演示，不用于临床诊断。</div>
+      <div class="mono" style="margin-top:4px;">Hub Repo: friuncle001-prog/anatomy-atlas-hub · Hosted on GitHub Pages</div>
+    </footer>
+  </div>
+
+  <script>
+    const MODULES = [
+      {
+        id: 'airway-roaming',
+        status: 'live',
+        title: '胸部气道与纵隔 · 气道漫游',
+        en: 'Thoracic Airway, Lungs, Heart & Mediastinum CTA',
+        region: '呼吸与纵隔',
+        accent: '#7cf0d4',
+        iconBg: 'rgba(124, 240, 212, 0.14)',
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7cf0d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M12 10l-5 5"/><path d="M12 10l5 5"/><path d="M7 15l-3 4"/><path d="M7 15l1 5"/><path d="M17 15l3 4"/><path d="M17 15l-1 5"/></svg>`,
+        desc: '575 层 0.50 mm 高清胸部增强 CTA，支持第一人称虚拟支气管镜漫游、双肺五叶分色呼吸、真实 CTA 心脏/主动脉/肺血管/食管/胸廓骨骼逐层剥离、IASLC 纵隔淋巴结 3D 站点及类 e-Anatomy CT 标注。',
+        tags: ['53 项解剖标注', '虚拟支气管镜', '五叶分色呼吸', 'IASLC 淋巴结', '肺/纵隔/骨窗'],
+        dataset: 'AeroPath Case 06 · MIT',
+        size: '手机首屏 ~3.1 MB',
+        liveUrl: 'https://friuncle001-prog.github.io/airway-roaming/',
+        repoUrl: 'https://github.com/friuncle001-prog/airway-roaming',
+        count: 53
+      },
+      {
+        id: 'cranial-ct-atlas',
+        status: 'live',
+        title: '颅脑 CT 影像解剖 · 3D 剖切',
+        en: 'Cranial & Brain CT · MNI152 MPR & 3D Skull Dissection',
+        region: '神经与颅底',
+        accent: '#60a5fa',
+        iconBg: 'rgba(96, 165, 250, 0.15)',
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3A3.5 3.5 0 0 0 6 6.5a3.5 3.5 0 0 0-2 3.2A3.8 3.8 0 0 0 5.5 16a3.2 3.2 0 0 0 3 4.5h2V3h-1z"/><path d="M14.5 3A3.5 3.5 0 0 1 18 6.5a3.5 3.5 0 0 1 2 3.2A3.8 3.8 0 0 1 18.5 16a3.2 3.2 0 0 1-3 4.5h-2V3h1z"/></svg>`,
+        desc: '1.0 mm 原生等体素 MNI152 标准颅脑 CT，三段式高精度 HU 脑窗渲染（0.67 HU/级），支持轴/冠/矢三平面十字线联动、8 大经典教材层面直达、实时 3D 颅骨轴位/矢状位剖切与颅内全息切片。',
+        tags: ['62 项解剖标注', '三平面 MPR', '3D 颅骨开窗剖切', '脑室与鼻窦 3D', '脑/灰白质/血肿/骨窗'],
+        dataset: 'Rorden MNI152 CT · BSD',
+        size: '全套原生 ~3.0 MB',
+        liveUrl: 'https://friuncle001-prog.github.io/cranial-ct-atlas/',
+        repoUrl: 'https://github.com/friuncle001-prog/cranial-ct-atlas',
+        count: 62
+      },
+      {
+        id: 'abdomen-ct-atlas',
+        status: 'planned',
+        title: '腹部脏器 CT 影像解剖（规划中）',
+        en: 'Abdominal Viscera · Liver Couinaud Segments, Pancreas & Kidneys',
+        region: '消化与泌尿',
+        accent: '#fbbf24',
+        iconBg: 'rgba(251, 191, 36, 0.12)',
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>`,
+        desc: '计划基于开源增强腹部 CT，构建肝脏 Couinaud 八段分色、门静脉/肝静脉、胆道、胰腺、脾脏、双肾与腹主动脉分支三维与三平面联动解剖。',
+        tags: ['肝脏八段', '门脉系统', '胰腺与双肾', '腹主动脉分支'],
+        dataset: '待接入开源脱敏 CTA',
+        size: '独立仓库待建',
+        count: 0
+      },
+      {
+        id: 'cardiac-cta-atlas',
+        status: 'planned',
+        title: '心脏与冠脉 CTA 解剖（规划中）',
+        en: 'Cardiac Chambers, Valves & Coronary Artery Tree',
+        region: '心血管系统',
+        accent: '#fb7185',
+        iconBg: 'rgba(251, 113, 133, 0.12)',
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        desc: '计划基于开源冠脉 CTA 数据集，构建四腔心剖切、左前降支/回旋支/右冠脉 15 段 AHA 分段标注与实时心动周期律动。',
+        tags: ['AHA 冠脉分段', '四腔心剖切', '瓣膜与大血管'],
+        dataset: '待接入开源冠脉 CTA',
+        size: '独立仓库待建',
+        count: 0
+      },
+      {
+        id: 'spine-pelvis-atlas',
+        status: 'planned',
+        title: '脊柱与骨盆 CT 解剖（规划中）',
+        en: 'Cervical / Thoracic / Lumbar Spine & Pelvis',
+        region: '运动与骨骼',
+        accent: '#c4b5fd',
+        iconBg: 'rgba(196, 181, 253, 0.12)',
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1.5"/><rect x="7" y="10" width="10" height="4" rx="1.5"/><rect x="8" y="17" width="8" height="4" rx="1.5"/></svg>`,
+        desc: '计划基于开源椎骨分割 CT 数据集，逐节标注颈/胸/腰椎、椎间盘、椎管、神经根孔与骶髂骨盆结构。',
+        tags: ['逐节椎体定位', '椎管与椎间孔', '骨窗三维重建'],
+        dataset: '待接入 VerSe 开源 CT',
+        size: '独立仓库待建',
+        count: 0
+      }
+    ];
+
+    function renderCards(items, targetId) {
+      const el = document.getElementById(targetId);
+      el.innerHTML = items.map((m) => `
+        <article class="card ${m.status}">
+          <div class="card-top">
+            <div class="icon-box" style="background:${m.iconBg}">${m.iconSvg}</div>
+            <span class="badge ${m.status}">
+              ${m.status === 'live' ? '<span class="dot-live" style="width:6px;height:6px;"></span>已上线 · ' + m.region : '规划中 · ' + m.region}
+            </span>
+          </div>
+          <h2>${m.title}</h2>
+          <div class="en mono">${m.en}</div>
+          <p class="desc">${m.desc}</p>
+          <div class="chips">
+            ${m.tags.map((t) => `<span class="chip">${t}</span>`).join('')}
+          </div>
+          <div class="meta-row mono">
+            <span>${m.dataset}</span>
+            <span>${m.size}</span>
+          </div>
+          ${m.status === 'live' ? `
+            <div class="actions">
+              <a class="btn-primary" href="${m.liveUrl}" target="_blank" rel="noopener">立即打开 3D 图谱 →</a>
+              <a class="btn-ghost mono" href="${m.repoUrl}" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    const live = MODULES.filter((m) => m.status === 'live');
+    const planned = MODULES.filter((m) => m.status !== 'live');
+    document.getElementById('kpiLive').innerHTML = `${live.length} <span>个独立站点</span>`;
+    document.getElementById('kpiTotal').innerHTML = `${live.reduce((a, b) => a + b.count, 0)} <span>项 TA2 三语</span>`;
+    renderCards(live, 'liveGrid');
+    renderCards(planned, 'plannedGrid');
+  </script>
+</body>
+</html>
